@@ -72,7 +72,7 @@ CFLAGS += -march=rv64gc -mcmodel=medany
 # freestanding environment
 CFLAGS += -ffreestanding -fno-stack-protector
 # optimizations
-CFLAGS += -O
+CFLAGS += -O1
 # debugging, keep frame pointer for backtrace, store relative paths in dbg info
 CFLAGS += -g -fno-omit-frame-pointer -ffile-prefix-map=$(CURDIR)=.
 # warnings
