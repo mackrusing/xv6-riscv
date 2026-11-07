@@ -12,6 +12,7 @@
 #include <kernel/printk.h>
 #include <kernel/riscv.h>
 #include <kernel/spinlock.h>
+#include <kernel/string.h>
 
 struct cpu cpus[NCPU];
 

@@ -2,6 +2,7 @@
 #include <kernel/defs.h>
 #include <kernel/printk.h>
 #include <kernel/proc.h>
+#include <kernel/string.h>
 #include <kernel/syscall.h>
 
 // Fetch the uint64 at addr from the current process.

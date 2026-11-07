@@ -10,6 +10,7 @@
 #include <kernel/printk.h>
 #include <kernel/riscv.h>
 #include <kernel/spinlock.h>
+#include <kernel/string.h>
 
 void freerange(void *pa_start, void *pa_end);
 

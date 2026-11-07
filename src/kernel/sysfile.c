@@ -19,6 +19,7 @@
 #include <kernel/printk.h>
 #include <kernel/proc.h>
 #include <kernel/riscv.h>
+#include <kernel/string.h>
 #include <kernel/syscall.h>
 
 // Fetch the nth word-sized system call argument as a file descriptor

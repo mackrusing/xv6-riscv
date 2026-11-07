@@ -9,6 +9,7 @@
 #include <kernel/printk.h>
 #include <kernel/proc.h>
 #include <kernel/riscv.h>
+#include <kernel/string.h>
 
 static int loadseg(pde_t *, uint64, struct inode *, uint, uint);
 

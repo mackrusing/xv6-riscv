@@ -15,6 +15,7 @@
 #include <kernel/proc.h>
 #include <kernel/riscv.h>
 #include <kernel/spinlock.h>
+#include <kernel/string.h>
 #include <kernel/virtio.h>
 
 // the address of virtio mmio register r.

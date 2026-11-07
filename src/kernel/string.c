@@ -1,3 +1,5 @@
+#include <kernel/string.h>
+
 #include <abi/types.h>
 
 void *

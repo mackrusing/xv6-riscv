@@ -5,6 +5,7 @@
 #include <kernel/printk.h>
 #include <kernel/proc.h>
 #include <kernel/riscv.h>
+#include <kernel/string.h>
 
 /*
  * the kernel's page table.

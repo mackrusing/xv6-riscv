@@ -9,7 +9,7 @@
 #include <kernel/printk.h>
 #include <kernel/proc.h>
 #include <kernel/spinlock.h>
-// #include <kernel/syscall.h>
+#include <kernel/string.h>
 
 // Simple logging that allows concurrent FS system calls.
 //
