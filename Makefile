@@ -56,6 +56,11 @@ T_MKFS_BIN := $B/mkfs.bin
 # the completed filesystem image
 FS_IMG := $B/fs.img
 
+# compilation database
+COMPDB := compile_commands.json
+COMPDB_OBJS := $(K_OBJS) $(U_LIB_OBJS) $(U_TEST_OBJS) $(U_PROG_OBJS)
+COMPDB_FRAGS := $(patsubst %.o,%.json,$(COMPDB_OBJS))
+
 # toolchain
 CC := clang --target=riscv64-unknown-elf
 LD := ld.lld
@@ -114,7 +119,7 @@ endef
 .SECONDARY: $(K_OBJS) $(U_LIB_OBJS) $(U_TEST_OBJS) $(U_PROG_OBJS)
 
 # non-file related rules
-.PHONY: all kernel user mkfs clean docs fmt qemu
+.PHONY: all kernel user mkfs compdb clean docs fmt qemu
 
 # default rule
 all: kernel
@@ -123,9 +128,10 @@ all: kernel
 kernel: $(K_BIN)
 user: $(U_PROG_BINS) $(U_TEST_BINS)
 mkfs: $(T_MKFS_BIN)
+compdb: $(COMPDB)
 
 clean:
-	rm -rf $B
+	rm -rf $B .cache $(COMPDB)
 
 docs:
 	@mkdir -p build/docs
@@ -148,30 +154,30 @@ $(K_BIN): $(K_OBJS) $(K_LD)
 	$(LD) $(LDFLAGS) -T $(K_LD) -o $@ $(K_OBJS)
 	$(call disassembly,$@)
 
-# build kernel objects from c
-$B/$K/%.o: $S/$K/%.c
+# build kernel objects + compdb fragments from c
+$B/$K/%.o $B/$K/%.json: $S/$K/%.c
 	@mkdir -p $(@D)
-	$(CC) $(K_CFLAGS) -c -o $@ $<
+	$(CC) $(K_CFLAGS) -c -o $(basename $@).o -MJ $(basename $@).json $<
 
-# build kernel objects from assembly
-$B/$K/%.o: $S/$K/%.S
+# build kernel objects + compdb fragments from assembly
+$B/$K/%.o $B/$K/%.json: $S/$K/%.S
 	@mkdir -p $(@D)
-	$(CC) $(K_CFLAGS) -c -o $@ $<
+	$(CC) $(K_CFLAGS) -c -o $(basename $@).o -MJ $(basename $@).json $<
 
-# build user lib objects from c
-$B/$U/$(U_LIB)/%.o: $S/$U/$(U_LIB)/%.c
+# build user lib objects + compdb fragments from c
+$B/$U/$(U_LIB)/%.o $B/$U/$(U_LIB)/%.json: $S/$U/$(U_LIB)/%.c
 	@mkdir -p $(@D)
-	$(CC) $(U_CFLAGS) -c -o $@ $<
+	$(CC) $(U_CFLAGS) -c -o $(basename $@).o -MJ $(basename $@).json $<
 
-# build user lib objects from assembly
-$B/$U/$(U_LIB)/%.o: $S/$U/$(U_LIB)/%.S
+# build user lib objects + compdb fragments from assembly
+$B/$U/$(U_LIB)/%.o $B/$U/$(U_LIB)/%.json: $S/$U/$(U_LIB)/%.S
 	@mkdir -p $(@D)
-	$(CC) $(U_CFLAGS) -c -o $@ $<
+	$(CC) $(U_CFLAGS) -c -o $(basename $@).o -MJ $(basename $@).json $<
 
-# build user test objects from c
-$B/$U/$(U_TESTS)/%.o: $S/$U/$(U_TESTS)/%.c
+# build user test objects + compdb fragments from c
+$B/$U/$(U_TESTS)/%.o $B/$U/$(U_TESTS)/%.json: $S/$U/$(U_TESTS)/%.c
 	@mkdir -p $(@D)
-	$(CC) $(U_CFLAGS) -I$S/$K/include -c -o $@ $<
+	$(CC) $(U_CFLAGS) -I$S/$K/include -c -o $(basename $@).o -MJ $(basename $@).json $<
 
 # build user test executables + disassembly/symbols files
 $B/$U/$(U_TESTS)/%.bin: $B/$U/$(U_TESTS)/%.o $(U_LIB_OBJS) $(U_LD)
@@ -185,10 +191,10 @@ $B/$U/$(U_TESTS)/forktest.bin: $B/$U/$(U_TESTS)/forktest.o $B/$U/$(U_LIB)/ulib.o
 	$(LD) $(LDFLAGS) -T $(U_LD) -o $@ $< $B/$U/$(U_LIB)/ulib.o $B/$U/$(U_LIB)/usys.o
 	$(call disassembly,$@)
 
-# build user program objects from c
-$B/$U/%.o: $S/$U/%.c
+# build user program objects + compdb fragments from c
+$B/$U/%.o $B/$U/%.json: $S/$U/%.c
 	@mkdir -p $(@D)
-	$(CC) $(U_CFLAGS) -c -o $@ $<
+	$(CC) $(U_CFLAGS) -c -o $(basename $@).o -MJ $(basename $@).json $<
 
 # build user program executables + disassembly/symbols files
 $B/$U/%.bin: $B/$U/%.o $(U_LIB_OBJS) $(U_LD)
@@ -209,6 +215,15 @@ $(T_MKFS_BIN): $(T_MKFS_SRC_C) $S/include/abi/fs.h $S/include/abi/param.h $S/inc
 $(FS_IMG): $(T_MKFS_BIN) README $(U_PROG_BINS) $(U_TEST_BINS)
 	@mkdir -p $(@D)
 	$(T_MKFS_BIN) $@ README $(U_PROG_BINS) $(U_TEST_BINS)
+
+#
+# compilation database
+#
+
+$(COMPDB): $(COMPDB_FRAGS)
+	echo '[' > $@
+	sed '$$ s/,$$//' $^ >> $@
+	echo ']' >> $@
 
 #
 # dependency files

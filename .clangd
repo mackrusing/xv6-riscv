@@ -1,9 +1,19 @@
+# all os source files
+If:
+  PathMatch: src/.*
 Diagnostics:
   UnusedIncludes: Strict
   MissingIncludes: Strict
   Includes:
     AnalyzeAngledIncludes: true
+    IgnoreHeader:
+      - string\.h
+      - strings\.h
+      - math\.h
+      - stdlib\.h
+      - stdio\.h
 ---
+# include/abi/syscalls.def
 If:
   PathMatch: src/include/abi/syscalls\.def
 Diagnostics:
@@ -14,12 +24,14 @@ CompileFlags:
     - -includeabi/stat.h
     - -DSYSCALL(num,name,stub,ret,params)=ret stub params;
 ---
+# kernel/include/kernel/syscall.h
 If:
   PathMatch: src/kernel/include/kernel/syscall\.h
 CompileFlags:
   Add:
     - -includeabi/types.h
 ---
+# kernel/syscall.c
 If:
   PathMatch: src/kernel/syscall\.c
 Diagnostics:
@@ -27,20 +39,11 @@ Diagnostics:
     IgnoreHeader:
       - kernel/syscall\.h
 ---
+# tool - mkfs
 If:
-  PathExclude: tools/.*
+  PathMatch: tools/mkfs/.*
 CompileFlags:
+  CompilationDatabase: None
   Add:
-    - --target=riscv64-unknown-elf
-  Remove:
-    - -fno-pie
-    - -no-pie
-    - -nopie
-Diagnostics:
-  Includes:
-    IgnoreHeader:
-      - string\.h
-      - strings\.h
-      - math\.h
-      - stdlib\.h
-      - stdio\.h
+    - -I../../src/include
+    - -I../../src/kernel/include
