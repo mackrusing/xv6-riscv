@@ -14,6 +14,7 @@
 #include <kernel/spinlock.h>
 #include <kernel/string.h>
 #include <kernel/trap.h>
+#include <kernel/vm.h>
 
 struct cpu cpus[NCPU];
 

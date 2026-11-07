@@ -8,13 +8,13 @@
 #include <abi/param.h>
 #include <abi/stat.h>
 #include <abi/types.h>
-#include <kernel/defs.h>
 #include <kernel/fs.h>
 #include <kernel/log.h>
 #include <kernel/pipe.h>
 #include <kernel/printk.h>
 #include <kernel/proc.h>
 #include <kernel/spinlock.h>
+#include <kernel/vm.h>
 
 struct devsw devsw[NDEV];
 struct {

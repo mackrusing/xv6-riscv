@@ -21,6 +21,7 @@
 #include <kernel/riscv.h>
 #include <kernel/string.h>
 #include <kernel/syscall.h>
+#include <kernel/vm.h>
 
 // Fetch the nth word-sized system call argument as a file descriptor
 // and return both the descriptor and the corresponding struct file.

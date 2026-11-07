@@ -7,6 +7,7 @@
 #include <kernel/printk.h>
 #include <kernel/proc.h>
 #include <kernel/trap.h>
+#include <kernel/vm.h>
 
 volatile static int started = 0;
 

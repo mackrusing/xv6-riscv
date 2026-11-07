@@ -9,6 +9,7 @@
 #include <kernel/spinlock.h>
 #include <kernel/syscall.h>
 #include <kernel/uart.h>
+#include <kernel/vm.h>
 
 struct spinlock tickslock;
 uint ticks;

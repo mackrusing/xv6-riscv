@@ -2,7 +2,6 @@
 
 #include <abi/param.h>
 #include <abi/types.h>
-#include <kernel/defs.h>
 #include <kernel/elf.h>
 #include <kernel/fs.h>
 #include <kernel/log.h>
@@ -10,6 +9,7 @@
 #include <kernel/proc.h>
 #include <kernel/riscv.h>
 #include <kernel/string.h>
+#include <kernel/vm.h>
 
 static int loadseg(pde_t *, uint64, struct inode *, uint, uint);
 

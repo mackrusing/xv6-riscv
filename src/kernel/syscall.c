@@ -5,6 +5,7 @@
 #include <kernel/printk.h>
 #include <kernel/proc.h>
 #include <kernel/string.h>
+#include <kernel/vm.h>
 
 // Fetch the uint64 at addr from the current process.
 int
