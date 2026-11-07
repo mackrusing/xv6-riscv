@@ -207,9 +207,9 @@ $B/$U/%.bin: $B/$U/%.o $(U_LIB_OBJS) $(U_LD)
 #
 
 # create the mkfs executable with host toolchain
-$(T_MKFS_BIN): $(T_MKFS_SRC_C) $S/include/abi/fs.h $S/include/abi/param.h $S/include/abi/stat.h $S/include/abi/types.h $S/$K/include/$K/fs.h
+$(T_MKFS_BIN): $(T_MKFS_SRC_C) $S/include/abi/fs.h $S/include/abi/param.h $S/include/abi/stat.h $S/include/abi/types.h
 	@mkdir -p $(@D)
-	cc -Wno-unknown-attributes -I$S/include -I$S/$K/include -o $@ $<
+	cc -Wno-unknown-attributes -I$S/include -o $@ $<
 
 # create the disk image
 $(FS_IMG): $(T_MKFS_BIN) README $(U_PROG_BINS) $(U_TEST_BINS)

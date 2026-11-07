@@ -4,6 +4,7 @@
 
 #include <kernel/file.h>
 
+#include <abi/fs.h>
 #include <abi/param.h>
 #include <abi/stat.h>
 #include <abi/types.h>

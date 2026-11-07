@@ -10,7 +10,6 @@
 #include "abi/param.h"
 #include "abi/stat.h"
 #include "abi/types.h"
-#include "kernel/fs.h"
 
 #ifndef static_assert
 #define static_assert(a, b)                                                    \

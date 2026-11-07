@@ -5,10 +5,10 @@
 // qemu ... -drive file=fs.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
 //
 
+#include <abi/fs.h>
 #include <abi/types.h>
 #include <kernel/buf.h>
 #include <kernel/defs.h>
-#include <kernel/fs.h>
 #include <kernel/kalloc.h>
 #include <kernel/memlayout.h>
 #include <kernel/printk.h>

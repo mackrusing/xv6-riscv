@@ -4,6 +4,7 @@
 #include <abi/types.h>
 #include <kernel/defs.h>
 #include <kernel/elf.h>
+#include <kernel/fs.h>
 #include <kernel/log.h>
 #include <kernel/printk.h>
 #include <kernel/proc.h>

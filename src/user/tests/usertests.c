@@ -3,7 +3,6 @@
 #include <abi/param.h>
 #include <abi/stat.h>
 #include <abi/types.h>
-#include <kernel/fs.h>
 #include <kernel/memlayout.h>
 #include <kernel/riscv.h>
 #include <user/user.h>

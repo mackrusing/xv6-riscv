@@ -1,8 +1,8 @@
 #ifndef KERNEL_FILE_H
 #define KERNEL_FILE_H
 
+#include <abi/fs.h>
 #include <abi/types.h>
-#include <kernel/fs.h>
 #include <kernel/sleeplock.h>
 
 struct file {

@@ -1,11 +1,11 @@
 #include <kernel/log.h>
 
+#include <abi/fs.h>
 #include <abi/param.h>
 #include <abi/types.h>
 #include <kernel/bio.h>
 #include <kernel/buf.h>
 #include <kernel/defs.h>
-#include <kernel/fs.h>
 #include <kernel/printk.h>
 #include <kernel/spinlock.h>
 // #include <kernel/syscall.h>
