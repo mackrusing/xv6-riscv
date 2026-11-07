@@ -1,7 +1,8 @@
 #include <abi/fcntl.h>
 #include <abi/fs.h>
 #include <abi/stat.h>
-#include <user/user.h>
+#include <user/ulib.h>
+#include <user/usys.h>
 
 char *
 fmtname(char *path)

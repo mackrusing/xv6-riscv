@@ -5,7 +5,8 @@
 #include <abi/types.h>
 #include <kernel/memlayout.h>
 #include <kernel/riscv.h>
-#include <user/user.h>
+#include <user/ulib.h>
+#include <user/usys.h>
 
 //
 // Tests xv6 system calls.  usertests without arguments runs them all

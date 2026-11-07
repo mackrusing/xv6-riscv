@@ -1,4 +1,5 @@
-#include <user/user.h>
+#include <user/ulib.h> // IWYU pragma: keep
+#include <user/usys.h>
 
 // Create an orphaned directory and check if test-xv6.py recovers it.
 

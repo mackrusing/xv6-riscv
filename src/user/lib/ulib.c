@@ -1,8 +1,10 @@
+#include <user/ulib.h>
+
 #include <abi/fcntl.h>
 #include <abi/stat.h>
 #include <abi/types.h>
 #include <abi/vm.h>
-#include <user/user.h>
+#include <user/usys.h>
 
 //
 // wrapper so that it's OK if main() does not call exit().

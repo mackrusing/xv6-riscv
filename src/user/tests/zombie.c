@@ -1,7 +1,7 @@
 // Create a zombie process that
 // must be reparented at exit.
 
-#include <user/user.h>
+#include <user/usys.h>
 
 int
 main(void)

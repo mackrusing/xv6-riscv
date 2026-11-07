@@ -1,7 +1,8 @@
 // Test that fork fails gracefully.
 // Tiny executable so that the limit can be filling the proc table.
 
-#include <user/user.h>
+#include <user/ulib.h> // IWYU pragma: keep
+#include <user/usys.h>
 
 #define N 1000
 

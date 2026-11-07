@@ -1,17 +1,10 @@
-#ifndef USER_USER_H
-#define USER_USER_H
+#ifndef USER_ULIB_H
+#define USER_ULIB_H
 
 #include <abi/stat.h>
 #include <abi/types.h>
 
 #define SBRK_ERROR ((char *)-1)
-
-// system calls, generated from abi/syscalls.def
-#define SYSCALL(num, name, stub, ret, params) ret stub params;
-#include <abi/syscalls.def>
-#undef SYSCALL
-
-int exit(int) __attribute__((noreturn));
 
 // ulib.c
 int stat(const char *, struct stat *);
@@ -36,4 +29,4 @@ void printf(const char *, ...) __attribute__((format(printf, 1, 2)));
 void *malloc(uint);
 void free(void *);
 
-#endif // USER_USER_H
+#endif // USER_ULIB_H

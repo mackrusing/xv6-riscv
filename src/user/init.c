@@ -2,7 +2,8 @@
 
 #include <abi/fcntl.h>
 #include <abi/file.h>
-#include <user/user.h>
+#include <user/ulib.h> // IWYU pragma: keep
+#include <user/usys.h>
 
 char *argv[] = {"sh", 0};
 

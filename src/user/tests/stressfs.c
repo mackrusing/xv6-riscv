@@ -8,7 +8,8 @@
 //      asm volatile("");
 
 #include <abi/fcntl.h>
-#include <user/user.h>
+#include <user/ulib.h> // IWYU pragma: keep
+#include <user/usys.h>
 
 int
 main(int argc, char *argv[])

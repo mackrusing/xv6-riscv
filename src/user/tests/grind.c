@@ -5,7 +5,8 @@
 #include <abi/fcntl.h>
 #include <abi/stat.h>
 #include <abi/types.h>
-#include <user/user.h>
+#include <user/ulib.h>
+#include <user/usys.h>
 
 // from FreeBSD.
 int

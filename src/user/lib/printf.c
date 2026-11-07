@@ -1,7 +1,9 @@
+#include <user/ulib.h> // IWYU pragma: keep
+
 #include <stdarg.h>
 
 #include <abi/types.h>
-#include <user/user.h>
+#include <user/usys.h>
 
 static char digits[] = "0123456789ABCDEF";
 
