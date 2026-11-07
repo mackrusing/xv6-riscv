@@ -1,7 +1,6 @@
 #include <kernel/trap.h>
 
 #include <abi/types.h>
-#include <kernel/defs.h>
 #include <kernel/memlayout.h>
 #include <kernel/plic.h>
 #include <kernel/printk.h>
@@ -10,6 +9,7 @@
 #include <kernel/spinlock.h>
 #include <kernel/syscall.h>
 #include <kernel/uart.h>
+#include <kernel/virtio_disk.h>
 #include <kernel/vm.h>
 
 struct spinlock tickslock;

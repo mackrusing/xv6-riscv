@@ -18,10 +18,10 @@
 #include <abi/param.h>
 #include <abi/types.h>
 #include <kernel/buf.h>
-#include <kernel/defs.h>
 #include <kernel/printk.h>
 #include <kernel/sleeplock.h>
 #include <kernel/spinlock.h>
+#include <kernel/virtio_disk.h>
 
 struct {
   struct spinlock lock;
