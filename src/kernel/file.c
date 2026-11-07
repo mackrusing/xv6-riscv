@@ -2,11 +2,12 @@
 // Support functions for system calls that involve file descriptors.
 //
 
+#include <kernel/file.h>
+
 #include <abi/param.h>
 #include <abi/stat.h>
 #include <abi/types.h>
 #include <kernel/defs.h>
-#include <kernel/file.h>
 #include <kernel/fs.h>
 #include <kernel/log.h>
 #include <kernel/pipe.h>

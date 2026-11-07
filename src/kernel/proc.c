@@ -2,6 +2,7 @@
 #include <abi/types.h>
 #include <kernel/defs.h>
 #include <kernel/exec.h>
+#include <kernel/file.h>
 #include <kernel/kalloc.h>
 #include <kernel/log.h>
 #include <kernel/memlayout.h>
