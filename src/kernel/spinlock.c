@@ -3,7 +3,6 @@
 #include <kernel/spinlock.h>
 
 #include <abi/types.h>
-#include <kernel/defs.h>
 #include <kernel/printk.h>
 #include <kernel/proc.h>
 #include <kernel/riscv.h>

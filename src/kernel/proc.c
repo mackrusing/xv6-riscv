@@ -2,7 +2,6 @@
 
 #include <abi/param.h>
 #include <abi/types.h>
-#include <kernel/defs.h>
 #include <kernel/exec.h>
 #include <kernel/file.h>
 #include <kernel/fs.h>
@@ -15,6 +14,7 @@
 #include <kernel/string.h>
 #include <kernel/swtch.h>
 #include <kernel/trap.h>
+#include <kernel/util.h>
 #include <kernel/vm.h>
 
 struct cpu cpus[NCPU];

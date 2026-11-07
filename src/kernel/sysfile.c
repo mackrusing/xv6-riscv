@@ -9,7 +9,6 @@
 #include <abi/param.h>
 #include <abi/stat.h>
 #include <abi/types.h>
-#include <kernel/defs.h>
 #include <kernel/exec.h>
 #include <kernel/file.h>
 #include <kernel/fs.h>
@@ -21,6 +20,7 @@
 #include <kernel/riscv.h>
 #include <kernel/string.h>
 #include <kernel/syscall.h>
+#include <kernel/util.h>
 #include <kernel/vm.h>
 
 // Fetch the nth word-sized system call argument as a file descriptor

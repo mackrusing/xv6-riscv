@@ -2,7 +2,6 @@
 
 #include <kernel/sleeplock.h>
 
-#include <kernel/defs.h>
 #include <kernel/proc.h>
 #include <kernel/spinlock.h>
 

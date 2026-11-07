@@ -5,7 +5,6 @@
 #include <kernel/kalloc.h>
 
 #include <abi/types.h>
-#include <kernel/defs.h>
 #include <kernel/memlayout.h>
 #include <kernel/printk.h>
 #include <kernel/riscv.h>

@@ -8,7 +8,6 @@
 
 #include <abi/types.h>
 #include <kernel/console.h>
-#include <kernel/defs.h>
 #include <kernel/spinlock.h>
 
 volatile int panicking = 0; // printing a panic message
