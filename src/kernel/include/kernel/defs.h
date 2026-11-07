@@ -11,12 +11,6 @@ struct context;
 // swtch.S
 void            swtch(struct context*, struct context*);
 
-// uart.c
-void            uartinit(void);
-void            uartintr(void);
-void            uartwrite(char [], int);
-void            uartputc_sync(int);
-
 // vm.c
 void            kvminit(void);
 void            kvminithart(void);
