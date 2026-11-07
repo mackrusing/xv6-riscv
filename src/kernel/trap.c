@@ -3,6 +3,7 @@
 #include <abi/types.h>
 #include <kernel/defs.h>
 #include <kernel/memlayout.h>
+#include <kernel/plic.h>
 #include <kernel/printk.h>
 #include <kernel/proc.h>
 #include <kernel/riscv.h>

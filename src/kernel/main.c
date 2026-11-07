@@ -4,6 +4,7 @@
 #include <kernel/file.h>
 #include <kernel/fs.h>
 #include <kernel/kalloc.h>
+#include <kernel/plic.h>
 #include <kernel/printk.h>
 #include <kernel/proc.h>
 #include <kernel/trap.h>
