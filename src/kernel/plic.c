@@ -1,6 +1,7 @@
 #include <abi/types.h>
 #include <kernel/defs.h>
 #include <kernel/memlayout.h>
+#include <kernel/proc.h>
 
 //
 // the riscv Platform Level Interrupt Controller (PLIC).

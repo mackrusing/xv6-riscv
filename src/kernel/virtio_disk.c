@@ -12,6 +12,7 @@
 #include <kernel/kalloc.h>
 #include <kernel/memlayout.h>
 #include <kernel/printk.h>
+#include <kernel/proc.h>
 #include <kernel/riscv.h>
 #include <kernel/spinlock.h>
 #include <kernel/virtio.h>

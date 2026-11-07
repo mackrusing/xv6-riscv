@@ -5,6 +5,7 @@
 #include <kernel/console.h>
 #include <kernel/defs.h>
 #include <kernel/memlayout.h>
+#include <kernel/proc.h>
 #include <kernel/sleeplock.h>
 #include <kernel/spinlock.h>
 
