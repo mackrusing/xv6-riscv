@@ -5,6 +5,7 @@
 #include <kernel/proc.h>
 #include <kernel/riscv.h>
 #include <kernel/spinlock.h>
+#include <kernel/syscall.h>
 
 struct spinlock tickslock;
 uint ticks;
