@@ -13,6 +13,7 @@
 #include <kernel/riscv.h>
 #include <kernel/spinlock.h>
 #include <kernel/string.h>
+#include <kernel/trap.h>
 
 struct cpu cpus[NCPU];
 

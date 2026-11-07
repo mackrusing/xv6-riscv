@@ -7,17 +7,9 @@
 // clang-format off
 struct buf;
 struct context;
-struct spinlock;
 
 // swtch.S
 void            swtch(struct context*, struct context*);
-
-// trap.c
-extern uint     ticks;
-void            trapinit(void);
-void            trapinithart(void);
-extern struct spinlock tickslock;
-void            prepare_return(void);
 
 // uart.c
 void            uartinit(void);

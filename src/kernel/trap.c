@@ -1,3 +1,5 @@
+#include <kernel/trap.h>
+
 #include <abi/types.h>
 #include <kernel/defs.h>
 #include <kernel/memlayout.h>

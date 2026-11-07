@@ -6,6 +6,7 @@
 #include <kernel/kalloc.h>
 #include <kernel/printk.h>
 #include <kernel/proc.h>
+#include <kernel/trap.h>
 
 volatile static int started = 0;
 
