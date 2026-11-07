@@ -1,4 +1,3 @@
----
 SortIncludes:
   Enabled: true
 ReflowComments: Never
@@ -9,4 +8,3 @@ BraceWrapping:
 AlignConsecutiveMacros: Consecutive
 ContinuationIndentWidth: 2
 BreakStringLiterals: false
-...
