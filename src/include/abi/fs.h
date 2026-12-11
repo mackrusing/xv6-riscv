@@ -60,9 +60,18 @@ struct dinode {
 
 // The name field may have DIRSIZ characters and not end in a NUL
 // character.
+#if defined(__has_attribute)
+#if __has_attribute(nonstring)
+#define XV6_NONSTRING __attribute__((nonstring))
+#endif
+#endif
+#ifndef XV6_NONSTRING
+#define XV6_NONSTRING
+#endif
+
 struct dirent {
   ushort inum;
-  char name[DIRSIZ] __attribute__((nonstring));
+  char name[DIRSIZ] XV6_NONSTRING;
 };
 
 #endif // ABI_FS_H
